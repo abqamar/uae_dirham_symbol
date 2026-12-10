@@ -29,7 +29,7 @@ dependencies:
 
 <table>
 <td>
-<img src="https://raw.githubusercontent.com/abqamar/uae_dirham_symbol/refs/heads/main/screenshots/demoapp.gif", alt="", height="1280px", width="720px"/>
+<img src="https://raw.githubusercontent.com/abqamar/uae_dirham_symbol/refs/heads/main/screenshots/demoapp.gif" alt="Demo app" width="300"/>
 </td>
 </table>
 
