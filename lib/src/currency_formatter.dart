@@ -83,7 +83,7 @@ class CurrencyFormatter {
   }
 
   String getMask() {
-    String integerMask = '#${thousandSeparator}###';
+    String integerMask = '#$thousandSeparator###';
     String decimalMask =
         decimalDigits > 0 ? '$decimalSeparator${'#' * decimalDigits}' : '';
     return '$integerMask$decimalMask';

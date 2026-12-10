@@ -16,7 +16,7 @@ class Util {
 
     for (int i = integerPart.length - 1; i >= 0; i--) {
       if (count > 0 && count % 3 == 0) {
-        formattedInteger = ',' + formattedInteger;
+        formattedInteger = ',$formattedInteger';
       }
       formattedInteger = integerPart[i] + formattedInteger;
       count++;
@@ -52,7 +52,7 @@ class Util {
 
     for (int i = integerPart.length - 1; i >= 0; i--) {
       if (count > 0 && count % 3 == 0) {
-        formattedInteger = ',' + formattedInteger;
+        formattedInteger = ',$formattedInteger';
       }
       formattedInteger = integerPart[i] + formattedInteger;
       count++;

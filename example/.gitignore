@@ -1,9 +1,11 @@
+# OS
+.DS_Store
+
 # Miscellaneous
 *.class
 *.log
 *.pyc
 *.swp
-.DS_Store
 .atom/
 .build/
 .buildlog/
@@ -32,25 +34,28 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
+.packages
+
+# Not committed for the example app either
+pubspec.lock
+
+# Kotlin / Gradle caches
+.kotlin/
+
+# iOS / macOS
+**/Pods/
+**/xcuserdata/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/ephemeral/
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
 
 # Symbolication related
 app.*.symbols
 
 # Obfuscation related
 app.*.map.json
-
-**/.DS_store
-.packages
-
-# Conventional directory for build outputs.
-build/
-
-# Omit committing pubspec.lock for library packages; see
-# https://dart.dev/guides/libraries/private-files#pubspeclock.
-pubspec.lock
-**.idea
-
-# Android Studio will place build artifacts here
-/android/app/debug
-/android/app/profile
-/android/app/release

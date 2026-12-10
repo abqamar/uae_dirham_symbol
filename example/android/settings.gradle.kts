@@ -18,8 +18,9 @@ pluginManagement {
 
 plugins {
     id("dev.flutter.flutter-plugin-loader") version "1.0.0"
-    id("com.android.application") version "8.7.3" apply false
-    id("org.jetbrains.kotlin.android") version "2.1.0" apply false
+    id("com.android.application") version "9.5.3" apply false
+    // Pins KGP for AGP 9 built-in Kotlin (bundled 2.2.10 is below Flutter's 2.2.20 minimum).
+    id("org.jetbrains.kotlin.android") version "2.2.21" apply false
 }
 
 include(":app")

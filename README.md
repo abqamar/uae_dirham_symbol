@@ -14,7 +14,7 @@ Only add [uae_dirham_symbol](https://pub.dev/packages/uae_dirham_symbol) package
 
 ```yaml
 dependencies:
-  uae_dirham_symbol: ^0.0.5
+  uae_dirham_symbol: ^0.0.6
 ```
 
 ## Usage
@@ -176,22 +176,42 @@ class DirhamSymbolExample extends StatelessWidget {
 }
 ```
 
+## Quick extension and e-commerce widgets
+
+```dart
+99.99.toDirham();                       // symbol + 99.99
+1500.toDirham(includeDecimal: false);   // symbol + 1,500
+99.99.toDirham(style: const TextStyle(fontSize: 22, color: Colors.green));
+
+200.toDirhamDeal(150);                  // 150 (200 struck through) + "-25%" tag
+
+const DirhamDealPrice(
+  originalAmount: 500,
+  dealAmount: 350,
+  tagType: DirhamTagType.amountOff,     // percent | amountOff | none
+  axis: Axis.vertical,
+);
+
+const DirhamTag(amount: 9.99, suffix: 'Off');                 // pill: 9.99 Off
+const DirhamTag(amount: 100, prefix: 'Free delivery over');
+```
+
 ## Parameters (UaeDirhamSymbol)
 
-| Type        | Name       | Description                                     |  
-|-------------|------------|-------------------------------------------------| 
-| double?     | fontSize   | Default                                         |  
-| FontWeight? | fontWeight | FontWeight.normal (Default)                     |  
-| Color?      | color      | no color (uses theme color)                     |  
-| TextAlign?  | textAlign  | TextAlign.start (Default)                       |
+| Type        | Name       | Description                 |
+| ----------- | ---------- | --------------------------- |
+| double?     | fontSize   | Default                     |
+| FontWeight? | fontWeight | FontWeight.normal (Default) |
+| Color?      | color      | no color (uses theme color) |
+| TextAlign?  | textAlign  | TextAlign.start (Default)   |
 
 ## Parameters (UaeDirhamSymbolTextView)
 
-| Type                 | Name            | Description                                     |  
-|----------------------|-----------------|-------------------------------------------------|
-| double               | amount          | any number (Ex: 10.0)                           |  
-| double?              | fontSize        | Default                                         |  
-| FontWeight?          | fontWeight      | FontWeight.normal (Default)                     |  
+| Type                 | Name            | Description                                     |
+| -------------------- | --------------- | ----------------------------------------------- |
+| double               | amount          | any number (Ex: 10.0)                           |
+| double?              | fontSize        | Default                                         |
+| FontWeight?          | fontWeight      | FontWeight.normal (Default)                     |
 | bool?                | includeDecimal  | show decimal value - default true               |
 | bool?                | isFormatted     | amount formatting with comma - default true     |
 | Color?               | color           | no color (uses theme color)                     |
@@ -202,11 +222,11 @@ class DirhamSymbolExample extends StatelessWidget {
 
 ## Parameters (CustomDirhamSymbolTextView)
 
-| Type        | Name             | Description                                     |  
-|-------------|------------------|-------------------------------------------------|
-| double      | amount           | any number (Ex: 10.0)                           |  
-| Color?      | symbolColor      | no color (uses theme color)                     |  
-| double?     | symbolFontSize   | Symbol font size                                |  
+| Type        | Name             | Description                                     |
+| ----------- | ---------------- | ----------------------------------------------- |
+| double      | amount           | any number (Ex: 10.0)                           |
+| Color?      | symbolColor      | no color (uses theme color)                     |
+| double?     | symbolFontSize   | Symbol font size                                |
 | FontWeight? | symbolFontWeight | FontWeight.normal (Default)                     |
 | TextAlign?  | textAlign        | TextAlign.start (Default)                       |
 | int?        | spacing          | Default = 0 - Spacing between amount and symbol |
@@ -215,7 +235,53 @@ class DirhamSymbolExample extends StatelessWidget {
 | bool?       | includeDecimal   | show decimal value - default true               |
 | bool?       | isFormatted      | amount formatting with comma - default true     |
 
+## Parameters (toDirham)
+
+`num.toDirham()` and `num.toDirhamDeal()` are extensions on `int` and `double`.
+
+| Type       | Name           | Description                                     |
+|------------|----------------|-------------------------------------------------|
+| TextStyle? | style          | Style for symbol and amount                     |
+| bool       | includeDecimal | show decimal value - default true               |
+| bool       | isFormatted    | amount formatting with comma - default true     |
+| int        | spacing        | Default = 0 - Spacing between amount and symbol |
+
+`toDirhamDeal(dealAmount, {tagType})` takes the deal price and an optional `DirhamTagType` (default `percent`).
+
+## Parameters (DirhamDealPrice)
+
+| Type          | Name               | Description                                  |
+|---------------|--------------------|----------------------------------------------|
+| double        | originalAmount     | price before discount (shown struck through) |
+| double        | dealAmount         | price after discount                         |
+| DirhamTagType | tagType            | percent (Default) / amountOff / none         |
+| Axis          | axis               | Axis.horizontal (Default) / Axis.vertical    |
+| TextStyle?    | dealStyle          | style for the deal price                     |
+| TextStyle?    | originalStyle      | style for the original price                 |
+| Color         | tagBackgroundColor | tag background - default red                 |
+| Color         | tagTextColor       | tag text color - default white               |
+| bool          | includeDecimal     | show decimal value - default true            |
+| double        | gap                | Default = 8 - Spacing between price and tag  |
+
+The tag is hidden when `dealAmount` is not lower than `originalAmount`.
+
+## Parameters (DirhamTag)
+
+| Type                 | Name            | Description                                  |
+|----------------------|-----------------|----------------------------------------------|
+| double               | amount          | any number (Ex: 9.99)                        |
+| String?              | prefix          | text before the amount (Ex: "Save")          |
+| String?              | suffix          | text after the amount (Ex: "Off")            |
+| Color                | backgroundColor | pill background - default red                |
+| Color                | textColor       | pill text color - default white              |
+| double               | fontSize        | Default = 12                                 |
+| bool                 | includeDecimal  | show decimal value - default true            |
+| bool                 | isFormatted     | amount formatting with comma - default true  |
+| BorderRadiusGeometry | borderRadius    | Default = fully rounded pill                 |
+| EdgeInsetsGeometry   | padding         | Default = horizontal 10, vertical 4          |
+
 ## Preview
+
 <img src="https://raw.githubusercontent.com/abqamar/uae_dirham_symbol/refs/heads/main/screenshots/preview.png" alt="Examples" width="400"/>
 
 ## License
