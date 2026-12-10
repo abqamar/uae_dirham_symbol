@@ -25,6 +25,10 @@ dependencies:
 
 <img src="https://raw.githubusercontent.com/abqamar/uae_dirham_symbol/refs/heads/main/screenshots/preview.png" alt="Examples" width="400"/>
 
+## Demo
+
+[▶ Watch the demo video](https://github.com/abqamar/uae_dirham_symbol/blob/main/screenshots/demo.mp4)
+
 ## Usage
 
 ```dart
