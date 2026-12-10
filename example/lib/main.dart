@@ -155,8 +155,56 @@ class DirhamSymbolExample extends StatelessWidget {
                   ),
                 ),
               ),
+
+              const _CounterDemoCard(),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CounterDemoCard extends StatefulWidget {
+  const _CounterDemoCard();
+
+  @override
+  State<_CounterDemoCard> createState() => _CounterDemoCardState();
+}
+
+class _CounterDemoCardState extends State<_CounterDemoCard> {
+  static const _amounts = [1250.5, 98765.43, 40.0, 1500000.0];
+  int _index = 0;
+  final _controller = DirhamCounterController();
+
+  @override
+  Widget build(BuildContext context) {
+    final amount = _amounts[_index];
+    return Card(
+      elevation: 8,
+      child: Padding(
+        padding: const EdgeInsets.all(10),
+        child: Column(
+          children: [
+            const Text("DirhamCounter (animated)", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            const Divider(),
+            DirhamCounter(amount: amount, style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.green)),
+            const SizedBox(height: 8),
+            DirhamCounter(amount: amount, includeDecimal: false, duration: const Duration(seconds: 2), style: const TextStyle(fontSize: 22)),
+            const SizedBox(height: 8),
+            DirhamCounter(amount: amount, speed: 3, delay: const Duration(milliseconds: 300), controller: _controller, style: const TextStyle(fontSize: 22, color: Colors.blue)),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              children: [
+                FilledButton(
+                  onPressed: () => setState(() => _index = (_index + 1) % _amounts.length),
+                  child: const Text("Change amount"),
+                ),
+                OutlinedButton(onPressed: _controller.replay, child: const Text("Replay")),
+              ],
+            ),
+          ],
         ),
       ),
     );

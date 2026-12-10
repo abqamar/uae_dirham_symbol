@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:uae_dirham_symbol/src/util.dart';
+import 'package:uae_dirham_symbol/src/dirham_span.dart';
 
 class UaeDirhamSymbolTextView extends StatelessWidget {
   final double amount;
@@ -13,6 +13,10 @@ class UaeDirhamSymbolTextView extends StatelessWidget {
   final TextDecorationStyle? decorationStyle;
   final int spacing;
 
+  /// Symbol size relative to [fontSize] (default 0.9). The Dirham glyph is
+  /// taller than digits at equal size; use 1.0 to render it at full size.
+  final double symbolScale;
+
   const UaeDirhamSymbolTextView(
       {super.key,
       required this.amount,
@@ -24,22 +28,28 @@ class UaeDirhamSymbolTextView extends StatelessWidget {
       this.isFormatted = true,
       this.decoration,
       this.decorationStyle,
-      this.spacing = 0});
+      this.spacing = 0,
+      this.symbolScale = kDirhamSymbolScale});
 
   @override
   Widget build(BuildContext context) {
-    String spaces = ' ' * spacing;
-    return Text(
-      // Passing double value to function, Ex: 1000.50 that return formatted string with symbol
-      '${Util.parseHtmlEntity("&#xea;")}$spaces${Util.formattedAmount(amount, includeDecimal: includeDecimal, isFormatted: isFormatted)}',
-      style: TextStyle(
-          fontFamily: 'Dirham',
-          package: 'uae_dirham_symbol',
-          fontSize: fontSize,
-          fontWeight: fontWeight ?? FontWeight.normal,
-          color: color,
-          decoration: decoration,
-          decorationStyle: decorationStyle),
+    final style = TextStyle(
+        fontFamily: 'Dirham',
+        package: 'uae_dirham_symbol',
+        fontSize: fontSize,
+        fontWeight: fontWeight ?? FontWeight.normal,
+        color: color,
+        decoration: decoration,
+        decorationStyle: decorationStyle);
+    return Text.rich(
+      dirhamSpan(
+        amount,
+        style: style,
+        includeDecimal: includeDecimal,
+        isFormatted: isFormatted,
+        spacing: spacing,
+        symbolSize: dirhamSymbolSize(context, style, symbolScale),
+      ),
       overflow: TextOverflow.ellipsis,
       maxLines: 1,
       textDirection: TextDirection.ltr,

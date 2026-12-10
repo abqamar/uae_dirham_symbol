@@ -1,3 +1,12 @@
+## 0.0.7
+
+* Added `DirhamCounter`, an animated count-up/down amount with the Dirham symbol. Works with whole and decimal amounts and animates from the value currently shown when `amount` changes.
+* Counter timing controls: `duration`, `increaseDuration` / `decreaseDuration` (different length when the amount goes up or down), `speed` multiplier, `delay`, and `curve`. Also `animateOnFirstBuild`, `onEnd`, plus `style`, `includeDecimal`, `isFormatted` and `spacing`.
+* Added `DirhamCounterController.replay()` to re-run the count from 0.
+* Added the `num.toDirhamCounter()` shortcut.
+* Symbol now renders at 0.9x the amount's font size by default, because the Dirham glyph is taller than digits (about 0.85 em vs 0.71 em) and looked oversized. Applies to `UaeDirhamSymbolTextView`, `toDirham()`, `DirhamDealPrice`, `DirhamTag` and `DirhamCounter`. New `symbolScale` parameter on each (use `1.0` for the previous look). `UaeDirhamSymbol` and `CustomDirhamSymbolTextView` are unchanged.
+* Example app: added an animated counter demo.
+
 ## 0.0.6
 
 * Added `num.toDirham()` extension, e.g. `99.99.toDirham(style: ...)`.

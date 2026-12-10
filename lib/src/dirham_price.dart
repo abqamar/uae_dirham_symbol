@@ -1,68 +1,45 @@
 import 'package:flutter/material.dart';
-import 'package:uae_dirham_symbol/src/util.dart';
-
-const String _kDirhamFont = 'Dirham';
-const String _kDirhamPackage = 'uae_dirham_symbol';
-
-/// Builds an inline "symbol + amount" span. The symbol uses the Dirham font,
-/// the amount uses [style] as-is, so both inherit size/color/weight.
-TextSpan _dirhamSpan(
-  double amount, {
-  TextStyle? style,
-  bool includeDecimal = true,
-  bool isFormatted = true,
-  int spacing = 0,
-}) {
-  return TextSpan(
-    style: style,
-    children: [
-      TextSpan(
-        text: Util.parseHtmlEntity('&#xea;'),
-        style: const TextStyle(
-          fontFamily: _kDirhamFont,
-          package: _kDirhamPackage,
-        ),
-      ),
-      TextSpan(
-        text: '${' ' * spacing}'
-            '${Util.formattedAmount(amount, includeDecimal: includeDecimal, isFormatted: isFormatted)}',
-      ),
-    ],
-  );
-}
+import 'package:uae_dirham_symbol/src/dirham_span.dart';
 
 /// Number extensions that render a value with the Dirham symbol.
 extension DirhamNumExtension on num {
   /// `99.99.toDirham()` -> symbol + "99.99". Pass `includeDecimal: false`
-  /// to drop the decimals.
+  /// to drop the decimals. [symbolScale] sizes the symbol relative to the
+  /// amount (default 0.9, use 1.0 for the same size).
   Widget toDirham({
     TextStyle? style,
     bool includeDecimal = true,
     bool isFormatted = true,
     int spacing = 0,
+    double symbolScale = kDirhamSymbolScale,
   }) =>
-      Text.rich(
-        _dirhamSpan(
-          toDouble(),
-          style: style,
-          includeDecimal: includeDecimal,
-          isFormatted: isFormatted,
-          spacing: spacing,
+      Builder(
+        builder: (context) => Text.rich(
+          dirhamSpan(
+            toDouble(),
+            style: style,
+            includeDecimal: includeDecimal,
+            isFormatted: isFormatted,
+            spacing: spacing,
+            symbolSize: dirhamSymbolSize(context, style, symbolScale),
+          ),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          textDirection: TextDirection.ltr,
         ),
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        textDirection: TextDirection.ltr,
       );
 
   /// `200.toDirhamDeal(150)` -> struck-through 200 next to 150 with a "-25%" tag.
   Widget toDirhamDeal(
     num dealAmount, {
     DirhamTagType tagType = DirhamTagType.percent,
+    double symbolScale = kDirhamSymbolScale,
   }) =>
       DirhamDealPrice(
         originalAmount: toDouble(),
         dealAmount: dealAmount.toDouble(),
         tagType: tagType,
+        symbolScale: symbolScale,
       );
 }
 
@@ -90,6 +67,7 @@ class DirhamDealPrice extends StatelessWidget {
   final Color tagTextColor;
   final bool includeDecimal;
   final double gap;
+  final double symbolScale;
 
   const DirhamDealPrice({
     super.key,
@@ -103,6 +81,7 @@ class DirhamDealPrice extends StatelessWidget {
     this.tagTextColor = Colors.white,
     this.includeDecimal = true,
     this.gap = 8,
+    this.symbolScale = kDirhamSymbolScale,
   });
 
   /// Discount as a whole percentage, e.g. 200 -> 150 gives 25.
@@ -126,8 +105,14 @@ class DirhamDealPrice extends StatelessWidget {
 
     final hasTag = tagType != DirhamTagType.none && dealAmount < originalAmount;
     final children = <Widget>[
-      dealAmount.toDirham(style: deal, includeDecimal: includeDecimal),
-      originalAmount.toDirham(style: original, includeDecimal: includeDecimal),
+      dealAmount.toDirham(
+          style: deal,
+          includeDecimal: includeDecimal,
+          symbolScale: symbolScale),
+      originalAmount.toDirham(
+          style: original,
+          includeDecimal: includeDecimal,
+          symbolScale: symbolScale),
       if (hasTag) _buildTag(),
     ];
 
@@ -165,6 +150,7 @@ class DirhamDealPrice extends StatelessWidget {
             backgroundColor: tagBackgroundColor,
             textColor: tagTextColor,
             includeDecimal: includeDecimal,
+            symbolScale: symbolScale,
           );
     if (content is DirhamTag) return content;
     return Container(
@@ -193,6 +179,7 @@ class DirhamTag extends StatelessWidget {
   final double fontSize;
   final bool includeDecimal;
   final bool isFormatted;
+  final double symbolScale;
   final BorderRadiusGeometry borderRadius;
   final EdgeInsetsGeometry padding;
 
@@ -206,6 +193,7 @@ class DirhamTag extends StatelessWidget {
     this.fontSize = 12,
     this.includeDecimal = true,
     this.isFormatted = true,
+    this.symbolScale = kDirhamSymbolScale,
     this.borderRadius = const BorderRadius.all(Radius.circular(20)),
     this.padding = const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
   });
@@ -226,8 +214,10 @@ class DirhamTag extends StatelessWidget {
           style: style,
           children: [
             if (prefix != null) TextSpan(text: '$prefix '),
-            _dirhamSpan(amount,
-                includeDecimal: includeDecimal, isFormatted: isFormatted),
+            dirhamSpan(amount,
+                includeDecimal: includeDecimal,
+                isFormatted: isFormatted,
+                symbolSize: fontSize * symbolScale),
             if (suffix != null) TextSpan(text: ' $suffix'),
           ],
         ),
