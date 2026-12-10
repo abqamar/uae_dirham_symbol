@@ -27,9 +27,11 @@ dependencies:
 
 ## Demo
 
-<p align="center">
-  <video src="https://github.com/abqamar/uae_dirham_symbol/blob/main/screenshots/demo.mp4" width="80%" controls></video>
-</p>
+<table>
+<td>
+<img src="https://raw.githubusercontent.com/abqamar/uae_dirham_symbol/refs/heads/main/screenshots/demoapp.gif", alt="", height="1280px", width="720px"/>
+</td>
+</table>
 
 ## Usage
 
