@@ -27,7 +27,9 @@ dependencies:
 
 ## Demo
 
-[▶ Watch the demo video](https://github.com/abqamar/uae_dirham_symbol/blob/main/screenshots/demo.mp4)
+<p align="center">
+  <video src="https://github.com/abqamar/uae_dirham_symbol/blob/main/screenshots/demo.mp4" width="80%" controls></video>
+</p>
 
 ## Usage
 
@@ -250,18 +252,18 @@ The Dirham glyph is taller than digits at the same font size (about 0.85 em agai
 
 ## Parameters (UaeDirhamSymbolTextView)
 
-| Type                 | Name            | Description                                     |
-| -------------------- | --------------- | ----------------------------------------------- |
-| double               | amount          | any number (Ex: 10.0)                           |
-| double?              | fontSize        | Default                                         |
-| FontWeight?          | fontWeight      | FontWeight.normal (Default)                     |
-| bool?                | includeDecimal  | show decimal value - default true               |
-| bool?                | isFormatted     | amount formatting with comma - default true     |
-| Color?               | color           | no color (uses theme color)                     |
-| TextAlign?           | textAlign       | TextAlign.start (Default)                       |
-| int?                 | spacing         | Default = 0 - Spacing between amount and symbol |
-| TextDecoration?      | decoration      | apply decoration on amount                      |
-| TextDecorationStyle? | decorationStyle | apply decoration style on amount                |
+| Type                 | Name            | Description                                                        |
+| -------------------- | --------------- | ------------------------------------------------------------------ |
+| double               | amount          | any number (Ex: 10.0)                                              |
+| double?              | fontSize        | Default                                                            |
+| FontWeight?          | fontWeight      | FontWeight.normal (Default)                                        |
+| bool?                | includeDecimal  | show decimal value - default true                                  |
+| bool?                | isFormatted     | amount formatting with comma - default true                        |
+| Color?               | color           | no color (uses theme color)                                        |
+| TextAlign?           | textAlign       | TextAlign.start (Default)                                          |
+| int?                 | spacing         | Default = 0 - Spacing between amount and symbol                    |
+| TextDecoration?      | decoration      | apply decoration on amount                                         |
+| TextDecorationStyle? | decorationStyle | apply decoration style on amount                                   |
 | double               | symbolScale     | Default = 0.9 - symbol size relative to fontSize (1.0 = same size) |
 
 ## Parameters (CustomDirhamSymbolTextView)
@@ -282,71 +284,71 @@ The Dirham glyph is taller than digits at the same font size (about 0.85 em agai
 
 `num.toDirham()` and `num.toDirhamDeal()` are extensions on `int` and `double`.
 
-| Type       | Name           | Description                                     |
-| ---------- | -------------- | ----------------------------------------------- |
-| TextStyle? | style          | Style for symbol and amount                     |
-| bool       | includeDecimal | show decimal value - default true               |
-| bool       | isFormatted    | amount formatting with comma - default true     |
-| int        | spacing        | Default = 0 - Spacing between amount and symbol |
+| Type       | Name           | Description                                                          |
+| ---------- | -------------- | -------------------------------------------------------------------- |
+| TextStyle? | style          | Style for symbol and amount                                          |
+| bool       | includeDecimal | show decimal value - default true                                    |
+| bool       | isFormatted    | amount formatting with comma - default true                          |
+| int        | spacing        | Default = 0 - Spacing between amount and symbol                      |
 | double     | symbolScale    | Default = 0.9 - symbol size relative to the amount (1.0 = same size) |
 
 `toDirhamDeal(dealAmount, {tagType, symbolScale})` takes the deal price, an optional `DirhamTagType` (default `percent`) and `symbolScale`.
 
 ## Parameters (DirhamDealPrice)
 
-| Type          | Name               | Description                                  |
-| ------------- | ------------------ | -------------------------------------------- |
-| double        | originalAmount     | price before discount (shown struck through) |
-| double        | dealAmount         | price after discount                         |
-| DirhamTagType | tagType            | percent (Default) / amountOff / none         |
-| Axis          | axis               | Axis.horizontal (Default) / Axis.vertical    |
-| TextStyle?    | dealStyle          | style for the deal price                     |
-| TextStyle?    | originalStyle      | style for the original price                 |
-| Color         | tagBackgroundColor | tag background - default red                 |
-| Color         | tagTextColor       | tag text color - default white               |
-| bool          | includeDecimal     | show decimal value - default true            |
-| double        | gap                | Default = 8 - Spacing between price and tag  |
+| Type          | Name               | Description                                        |
+| ------------- | ------------------ | -------------------------------------------------- |
+| double        | originalAmount     | price before discount (shown struck through)       |
+| double        | dealAmount         | price after discount                               |
+| DirhamTagType | tagType            | percent (Default) / amountOff / none               |
+| Axis          | axis               | Axis.horizontal (Default) / Axis.vertical          |
+| TextStyle?    | dealStyle          | style for the deal price                           |
+| TextStyle?    | originalStyle      | style for the original price                       |
+| Color         | tagBackgroundColor | tag background - default red                       |
+| Color         | tagTextColor       | tag text color - default white                     |
+| bool          | includeDecimal     | show decimal value - default true                  |
+| double        | gap                | Default = 8 - Spacing between price and tag        |
 | double        | symbolScale        | Default = 0.9 - symbol size relative to the amount |
 
 The tag is hidden when `dealAmount` is not lower than `originalAmount`.
 
 ## Parameters (DirhamTag)
 
-| Type                 | Name            | Description                                 |
-| -------------------- | --------------- | ------------------------------------------- |
-| double               | amount          | any number (Ex: 9.99)                       |
-| String?              | prefix          | text before the amount (Ex: "Save")         |
-| String?              | suffix          | text after the amount (Ex: "Off")           |
-| Color                | backgroundColor | pill background - default red               |
-| Color                | textColor       | pill text color - default white             |
-| double               | fontSize        | Default = 12                                |
-| bool                 | includeDecimal  | show decimal value - default true           |
-| bool                 | isFormatted     | amount formatting with comma - default true |
+| Type                 | Name            | Description                                      |
+| -------------------- | --------------- | ------------------------------------------------ |
+| double               | amount          | any number (Ex: 9.99)                            |
+| String?              | prefix          | text before the amount (Ex: "Save")              |
+| String?              | suffix          | text after the amount (Ex: "Off")                |
+| Color                | backgroundColor | pill background - default red                    |
+| Color                | textColor       | pill text color - default white                  |
+| double               | fontSize        | Default = 12                                     |
+| bool                 | includeDecimal  | show decimal value - default true                |
+| bool                 | isFormatted     | amount formatting with comma - default true      |
 | double               | symbolScale     | Default = 0.9 - symbol size relative to fontSize |
-| BorderRadiusGeometry | borderRadius    | Default = fully rounded pill                |
-| EdgeInsetsGeometry   | padding         | Default = horizontal 10, vertical 4         |
+| BorderRadiusGeometry | borderRadius    | Default = fully rounded pill                     |
+| EdgeInsetsGeometry   | padding         | Default = horizontal 10, vertical 4              |
 
 ## Parameters (DirhamCounter)
 
 `num.toDirhamCounter()` accepts `style`, `duration`, `speed`, `delay`, `curve`, `includeDecimal`, `isFormatted`, `spacing` and `symbolScale`.
 
-| Type                     | Name                | Description                                                      |
-| ------------------------ | ------------------- | ---------------------------------------------------------------- |
-| double                   | amount              | target amount - changing it animates from the value shown        |
-| Duration                 | duration            | Default = 1200 ms - base animation length                        |
-| Duration?                | increaseDuration    | length when the amount goes up (falls back to duration)          |
-| Duration?                | decreaseDuration    | length when the amount goes down (falls back to duration)        |
-| double                   | speed               | Default = 1.0 - multiplier (2 = twice as fast, 0.5 = half speed) |
-| Duration                 | delay               | Default = none - wait before each animation starts               |
-| Curve                    | curve               | Curves.easeOutCubic (Default)                                    |
-| TextStyle?               | style               | Style for symbol and amount                                      |
-| bool                     | includeDecimal      | show decimal value - default true                                |
-| bool                     | isFormatted         | amount formatting with comma - default true                      |
-| int                      | spacing             | Default = 0 - Spacing between amount and symbol                  |
+| Type                     | Name                | Description                                                          |
+| ------------------------ | ------------------- | -------------------------------------------------------------------- |
+| double                   | amount              | target amount - changing it animates from the value shown            |
+| Duration                 | duration            | Default = 1200 ms - base animation length                            |
+| Duration?                | increaseDuration    | length when the amount goes up (falls back to duration)              |
+| Duration?                | decreaseDuration    | length when the amount goes down (falls back to duration)            |
+| double                   | speed               | Default = 1.0 - multiplier (2 = twice as fast, 0.5 = half speed)     |
+| Duration                 | delay               | Default = none - wait before each animation starts                   |
+| Curve                    | curve               | Curves.easeOutCubic (Default)                                        |
+| TextStyle?               | style               | Style for symbol and amount                                          |
+| bool                     | includeDecimal      | show decimal value - default true                                    |
+| bool                     | isFormatted         | amount formatting with comma - default true                          |
+| int                      | spacing             | Default = 0 - Spacing between amount and symbol                      |
 | double                   | symbolScale         | Default = 0.9 - symbol size relative to the amount (1.0 = same size) |
-| bool                     | animateOnFirstBuild | count up from 0 on first build - default true                    |
-| VoidCallback?            | onEnd               | called when an animation finishes                                |
-| DirhamCounterController? | controller          | call `controller.replay()` to count from 0 again                 |
+| bool                     | animateOnFirstBuild | count up from 0 on first build - default true                        |
+| VoidCallback?            | onEnd               | called when an animation finishes                                    |
+| DirhamCounterController? | controller          | call `controller.replay()` to count from 0 again                     |
 
 ## License
 
